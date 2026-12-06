@@ -1,17 +1,20 @@
+
 # MySQL Practical – Day 01: MySQL Basics
 
-MySQL practical that creates a college database and defines tables for departments and students.
+A collection of MySQL practical exercises covering database creation, table creation, constraints, data insertion, constraint testing, and an individual assignment.
 
 ## Overview
 
 This practical demonstrates how to:
 
-- Create a database using `CREATE DATABASE IF NOT EXISTS`.
-- Select a database using `USE`.
-- Create tables with primary keys.
-- Use `AUTO_INCREMENT`, `NOT NULL`, `UNIQUE`, `DEFAULT`, and `CHECK` constraints.
-- Define a foreign key relationship between two tables.
-- Inspect database and table structures.
+- Create databases using `CREATE DATABASE IF NOT EXISTS`.
+- Select databases using `USE`.
+- Create tables with appropriate data types.
+- Implement constraints such as `PRIMARY KEY`, `AUTO_INCREMENT`, `NOT NULL`, `UNIQUE`, `CHECK`, `DEFAULT`, and `FOREIGN KEY`.
+- Insert single and multiple records into tables.
+- Test database constraints by executing invalid SQL statements.
+- Understand MySQL error messages.
+- Create and verify a library database as an individual assignment.
 
 ## Files
 
@@ -19,12 +22,102 @@ This practical demonstrates how to:
 |---|---|
 | `01_database_creation.sql` | Creates and selects the `college_db` database. |
 | `02_department_table.sql` | Creates the `department` table. |
-| `03_student_table.sql` | Creates the `student` table and links it to `department`. |
+| `03_course_table.sql` | Creates the `course` table with appropriate constraints. |
+| `04_student_table.sql` | Creates the `student` table and establishes a foreign key relationship with `department`. |
+| `05_Testing_Constraints.sql` | Inserts records and tests different database constraints. |
+| `Session1_MySQL_26PMC107.sql` | Final individual assignment: creates the `library_db` database with BOOK and MEMBER tables. |
+
+## Database Tables
+
+### 1. Department
+
+Stores college department information.
+
+**Constraints used:**
+1. PRIMARY KEY
+2. AUTO_INCREMENT
+3. NOT NULL
+4. UNIQUE
+5. DEFAULT
+
+### 2. Course
+
+Stores course details, including course name, course code, duration, fee, and status.
+
+**Constraints used:**
+1. PRIMARY KEY
+2. AUTO_INCREMENT
+3. NOT NULL
+4. UNIQUE
+5. CHECK
+6. DEFAULT
+
+### 3. Student
+
+Stores student details and links each student to a department using a foreign key.
+
+**Constraints used:**
+1. PRIMARY KEY
+2. AUTO_INCREMENT
+3. NOT NULL
+4. UNIQUE
+5. CHECK
+6. FOREIGN KEY
+
+## Constraint Testing
+
+The `05_Testing_Constraints.sql` file demonstrates the following experiments:
+
+| Experiment | Constraint | Expected Result |
+|---|---|---|
+| Duplicate primary key | PRIMARY KEY | Error |
+| NULL in a NOT NULL column | NOT NULL | Error |
+| Duplicate email | UNIQUE | Error |
+| Age below 18 | CHECK | Error |
+| Non-existing department ID | FOREIGN KEY | Error |
+| Insert without specifying status | DEFAULT | Success |
+
+These experiments help understand how MySQL enforces constraints and prevents invalid data from being inserted.
+
+## Final Individual Assignment – Library Database
+
+**Database:** `library_db`
+
+The individual assignment involves creating two tables.
+
+### 1. BOOK Table
+
+| Column | Requirement |
+|---|---|
+| `book_id` | PRIMARY KEY, AUTO_INCREMENT |
+| `title` | NOT NULL |
+| `isbn` | UNIQUE |
+| `price` | CHECK (price > 0) |
+| `publication_year` | CHECK (publication_year >= 1900) |
+
+### 2. MEMBER Table
+
+| Column | Requirement |
+|---|---|
+| `member_id` | PRIMARY KEY, AUTO_INCREMENT |
+| `member_name` | NOT NULL |
+| `email` | UNIQUE |
+| `membership_type` | DEFAULT 'Regular' |
+| `age` | CHECK (age >= 18) |
+
+
+
 ## SQL Concepts Covered
 
 - `CREATE DATABASE IF NOT EXISTS`
 - `USE`
 - `CREATE TABLE`
+- `INSERT INTO`
+- `VALUES`
+- `SHOW TABLES`
+- `SELECT`
+- `SELECT DATABASE()`
+- `DESCRIBE`
 - `PRIMARY KEY`
 - `AUTO_INCREMENT`
 - `NOT NULL`
@@ -33,13 +126,12 @@ This practical demonstrates how to:
 - `CHECK`
 - `FOREIGN KEY`
 - `REFERENCES`
-- `DESCRIBE`
-- `SELECT DATABASE()`
+
 
 ## Author
 
 **Ajay M Mathew**
+
 **Course:** MySQL Practical  
 **Session:** Day 01 – MySQL Basics  
 **Date:** 06 December 2026
-
