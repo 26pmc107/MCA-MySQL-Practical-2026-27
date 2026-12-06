@@ -1,7 +1,7 @@
 
 # MySQL Practical – Day 01: MySQL Basics
 
-A collection of MySQL practical exercises covering database creation, table creation, constraints, data insertion, constraint testing, and an individual assignment.
+A collection of MySQL practical exercises covering database creation, table creation, constraints, data manipulation, table structure modification, data querying, and an individual assignment.
 
 ## Overview
 
@@ -13,7 +13,12 @@ This practical demonstrates how to:
 - Implement constraints such as `PRIMARY KEY`, `AUTO_INCREMENT`, `NOT NULL`, `UNIQUE`, `CHECK`, `DEFAULT`, and `FOREIGN KEY`.
 - Insert single and multiple records into tables.
 - Test database constraints by executing invalid SQL statements.
-- Understand MySQL error messages.
+- Modify records using `UPDATE` and `DELETE`.
+- Modify table structures using `ALTER TABLE`.
+- Retrieve data using filtering, sorting, and pattern matching.
+- Perform aggregate operations using `COUNT()` and `AVG()`.
+- Group records using `GROUP BY`.
+- Retrieve related records using `INNER JOIN`.
 - Create and verify a library database as an individual assignment.
 
 ## Files
@@ -25,6 +30,7 @@ This practical demonstrates how to:
 | `03_course_table.sql` | Creates the `course` table with appropriate constraints. |
 | `04_student_table.sql` | Creates the `student` table and establishes a foreign key relationship with `department`. |
 | `05_Testing_Constraints.sql` | Inserts records and tests different database constraints. |
+| `Session1_Followup_26pmc107.sql` | Contains Parts A, B, C, and D covering data population, modification, table alteration, and querying. |
 | `Session1_MySQL_26PMC107.sql` | Final individual assignment: creates the `library_db` database with BOOK and MEMBER tables. |
 
 ## Database Tables
@@ -34,6 +40,7 @@ This practical demonstrates how to:
 Stores college department information.
 
 **Constraints used:**
+
 1. PRIMARY KEY
 2. AUTO_INCREMENT
 3. NOT NULL
@@ -45,6 +52,7 @@ Stores college department information.
 Stores course details, including course name, course code, duration, fee, and status.
 
 **Constraints used:**
+
 1. PRIMARY KEY
 2. AUTO_INCREMENT
 3. NOT NULL
@@ -57,6 +65,7 @@ Stores course details, including course name, course code, duration, fee, and st
 Stores student details and links each student to a department using a foreign key.
 
 **Constraints used:**
+
 1. PRIMARY KEY
 2. AUTO_INCREMENT
 3. NOT NULL
@@ -78,6 +87,57 @@ The `05_Testing_Constraints.sql` file demonstrates the following experiments:
 | Insert without specifying status | DEFAULT | Success |
 
 These experiments help understand how MySQL enforces constraints and prevents invalid data from being inserted.
+
+## Follow-up Exercises
+
+The `Session1_Followup_26pmc107.sql` file contains four parts.
+
+### Part A: Populating the Database
+
+Demonstrates inserting additional records into the department, student, and course tables.
+
+**SQL Concepts:**
+- `INSERT INTO`
+- `VALUES`
+- Multiple Row Insertion
+
+### Part B: Modifying Data (UPDATE & DELETE)
+
+Demonstrates updating student and course records and deleting student and department records.
+
+**SQL Concepts:**
+- `UPDATE`
+- `SET`
+- `WHERE`
+- `DELETE`
+- Foreign Key Constraint
+- Safe Delete Practice
+
+### Part C: Altering Table Structure
+
+Demonstrates modifying existing table structures by adding, modifying, and dropping columns.
+
+**SQL Concepts:**
+- `ALTER TABLE`
+- `ADD COLUMN`
+- `MODIFY COLUMN`
+- `DROP COLUMN`
+
+### Part D: Querying Data
+
+Demonstrates retrieving and analysing data using filtering, sorting, aggregation, grouping, and joining operations.
+
+**SQL Concepts:**
+- `SELECT`
+- `WHERE`
+- `AND / OR`
+- `LIKE`
+- `ORDER BY`
+- `DESC`
+- `COUNT()`
+- `AVG()`
+- `GROUP BY`
+- `INNER JOIN`
 
 ## Final Individual Assignment – Library Database
 
@@ -105,8 +165,6 @@ The individual assignment involves creating two tables.
 | `membership_type` | DEFAULT 'Regular' |
 | `age` | CHECK (age >= 18) |
 
-
-
 ## SQL Concepts Covered
 
 - `CREATE DATABASE IF NOT EXISTS`
@@ -114,9 +172,26 @@ The individual assignment involves creating two tables.
 - `CREATE TABLE`
 - `INSERT INTO`
 - `VALUES`
+- `UPDATE`
+- `SET`
+- `DELETE`
+- `ALTER TABLE`
+- `ADD COLUMN`
+- `MODIFY COLUMN`
+- `DROP COLUMN`
 - `SHOW TABLES`
 - `SELECT`
 - `SELECT DATABASE()`
+- `WHERE`
+- `AND`
+- `OR`
+- `LIKE`
+- `ORDER BY`
+- `DESC`
+- `COUNT()`
+- `AVG()`
+- `GROUP BY`
+- `INNER JOIN`
 - `DESCRIBE`
 - `PRIMARY KEY`
 - `AUTO_INCREMENT`
@@ -126,7 +201,6 @@ The individual assignment involves creating two tables.
 - `CHECK`
 - `FOREIGN KEY`
 - `REFERENCES`
-
 
 ## Author
 
