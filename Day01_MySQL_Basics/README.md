@@ -392,6 +392,4 @@ The Day 01 MySQL practical provided hands-on experience with database creation, 
 
   **MCA MySQL Practical | Day 01**
 
-  *Learning SQL, One Query at a Time.*
-
 </p>
