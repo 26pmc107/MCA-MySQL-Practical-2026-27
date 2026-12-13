@@ -1,6 +1,6 @@
 # MySQL Practical – Day 01: MySQL Basics
 
-A collection of MySQL practical exercises covering database creation, table creation, constraints, data manipulation, table structure modification, data querying, and scenario-based database design.
+A collection of MySQL practical exercises covering database creation, table creation, constraints, data manipulation, table structure modification, data querying, table copying, `TRUNCATE`, `DELETE`, `DROP TABLE`, and scenario-based database design.
 
 **Course:** MCA MySQL Practical  
 **Academic Year:** 2026–2027  
@@ -26,6 +26,10 @@ This practical demonstrates how to:
 - Perform aggregate operations using `COUNT()` and `AVG()`.
 - Group records using `GROUP BY`.
 - Retrieve related records using `INNER JOIN`.
+- Copy tables using `CREATE TABLE ... AS SELECT`.
+- Remove records using `DELETE` and `TRUNCATE TABLE`.
+- Drop tables using `DROP TABLE` and `DROP TABLE IF EXISTS`.
+- Understand foreign key restrictions when truncating or dropping referenced tables.
 - Design relational databases based on real-world scenarios.
 
 ## Files
@@ -37,6 +41,8 @@ This practical demonstrates how to:
 | `03_course_table.sql` | Creates the `course` table with appropriate constraints. |
 | `04_student_table.sql` | Creates the `student` table and establishes a foreign key relationship with `department`. |
 | `05_Testing_Constraints.sql` | Inserts records and tests different database constraints. |
+| `07_truncate_table_11-12-2026.sql` | Covers table copying, `TRUNCATE TABLE`, `DELETE FROM`, and foreign key restrictions. |
+| `08_drop_table_11-12-2026.sql` | Covers dropping tables, `DROP TABLE IF EXISTS`, and foreign key restrictions. |
 | `Session1_Followup_26pmc107.sql` | Contains Parts A, B, C, and D covering data population, modification, table alteration, and querying. |
 | `Session1_MySQL_26PMC107.sql` | Final individual assignment: creates the `library_db` database with `BOOK` and `MEMBER` tables. |
 | `Session1_Scenario_26pmc107.sql` | Scenario-based assignment: designs the `citycare_db` hospital database with Department, Doctor, Patient, and Appointment tables. |
@@ -319,6 +325,156 @@ The assignment demonstrates four constraint violations.
 
 ![CityCare patient and appointment table structures](../Screenshots/Day_01/Scenerio_step-6_4.png)
 
+
+---
+
+# Part 5: TRUNCATE TABLE and DELETE FROM
+
+**SQL file:** `07_truncate_table_11-12-2026.sql`  
+**Database:** `college_db`
+
+This practical section demonstrates how to create a copy of an existing table, remove all records using `TRUNCATE TABLE`, delete selected records using `DELETE`, and understand how foreign key relationships affect truncation.
+
+## 1. Creating a Copy of the Department Table (Q13)
+
+The `department_copy` table is created from the structure and data of the existing `department` table using `CREATE TABLE ... AS SELECT`. Three sample records are then inserted into the copied table.
+
+```sql
+CREATE TABLE department_copy AS
+SELECT * FROM department;
+
+INSERT INTO department_copy
+VALUES
+(101, 'Computer Science'),
+(102, 'Commerce'),
+(103, 'Mathematics');
+
+SELECT * FROM department_copy;
+```
+
+## 2. Truncating the Table
+
+`TRUNCATE TABLE` removes all records from `department_copy` while keeping the table structure.
+
+```sql
+TRUNCATE TABLE department_copy;
+SELECT COUNT(*) FROM department_copy;
+```
+
+The `COUNT(*)` query verifies that the table contains zero records after truncation.
+
+**Execution output – Before and after TRUNCATE**
+
+![Q13 – Department copy before truncation](../Screenshots/Day_01/07_truncate_table_Q13.png)
+
+![Q13 – Verification after truncation](../Screenshots/Day_01/07_truncate_table_Q13_1.png)
+
+## 3. Difference Between TRUNCATE and DELETE (Q14)
+
+The practical compares `DELETE` and `TRUNCATE TABLE`.
+
+| `DELETE` | `TRUNCATE TABLE` |
+|---|---|
+| Removes selected records or all records. | Removes all records from a table. |
+| Supports a `WHERE` clause. | Does not support a `WHERE` clause. |
+| Can be rolled back within a transaction when supported by the storage engine and transaction context. | Causes an implicit commit in MySQL. |
+| Does not normally reset the `AUTO_INCREMENT` counter. | Resets the `AUTO_INCREMENT` counter. |
+| Generally slower when removing all rows from a large table. | Generally faster for removing all rows. |
+
+Example from the practical:
+
+```sql
+DELETE FROM department_copy
+WHERE department_id = 101;
+
+TRUNCATE TABLE department_copy;
+```
+
+## 4. TRUNCATE with a FOREIGN KEY Constraint (Q15)
+
+The `department` table is referenced by the `student` table through a foreign key. MySQL therefore prevents truncating the parent table while the foreign key relationship exists.
+
+```sql
+TRUNCATE TABLE department;
+```
+
+**Expected result:** MySQL Error 1701, because the `department` table is referenced by a foreign key constraint in `student`.
+
+The SQL file demonstrates a workaround by deleting the child-table records first and then deleting the parent-table records:
+
+```sql
+DELETE FROM student;
+DELETE FROM department;
+```
+
+This removes the records while respecting the foreign key relationship. It does not remove either table.
+
+---
+
+# Part 6: DROP TABLE and IF EXISTS
+
+**SQL file:** `08_drop_table_11-12-2026.sql`  
+**Database:** `college_db`
+
+This section demonstrates how to remove tables, verify their removal, use `IF EXISTS`, and understand foreign key restrictions when dropping a referenced table.
+
+## 1. Creating and Dropping a Temporary Table (Q16)
+
+A temporary test table named `temp_test` is created, populated with one record, and then dropped.
+
+```sql
+CREATE TABLE temp_test (
+    id INT PRIMARY KEY,
+    note VARCHAR(50)
+);
+
+INSERT INTO temp_test
+VALUES (1, 'Temporary test record');
+
+SELECT * FROM temp_test;
+
+DROP TABLE temp_test;
+SHOW TABLES;
+```
+
+The final `SHOW TABLES` statement verifies that `temp_test` no longer exists.
+
+**Execution output – Creating and dropping the test table**
+
+![Q16 – Temporary table creation and execution](../Screenshots/Day_01/08_drop_table_11-12-2026_16.png)
+
+![Q16 – Verification after dropping the table](../Screenshots/Day_01/08_drop_table_11-12-2026_16_1.png)
+
+## 2. Using DROP TABLE IF EXISTS (Q17)
+
+The following statement drops `department_copy` only when the table exists:
+
+```sql
+DROP TABLE IF EXISTS department_copy;
+```
+
+`IF EXISTS` is useful in lab scripts that may be executed more than once. It prevents an error when the specified table is already absent, allowing the script to continue.
+
+## 3. DROP TABLE with a FOREIGN KEY Constraint (Q18)
+
+The `student` table contains a foreign key that references the `department` table. MySQL prevents dropping the referenced parent table while that foreign key constraint exists.
+
+```sql
+-- This statement is intentionally not executed:
+-- DROP TABLE department;
+```
+
+The SQL file explains the safe approach:
+
+1. Identify the foreign key constraint in the `student` table.
+2. Drop the foreign key constraint from the `student` table.
+3. Drop the `department` table if it is required.
+
+This demonstrates that foreign key constraints protect relationships between tables and prevent accidental removal of referenced tables.
+
+---
+
+
 ---
 
 ## SQL Concepts Covered
@@ -348,6 +504,13 @@ The assignment demonstrates four constraint violations.
 - `AVG()`
 - `GROUP BY`
 - `INNER JOIN`
+- `CREATE TABLE ... AS SELECT`
+- `TRUNCATE TABLE`
+- `DELETE FROM`
+- `DROP TABLE`
+- `DROP TABLE IF EXISTS`
+- `COUNT(*)`
+- `SHOW TABLES`
 - `DESCRIBE`
 - `PRIMARY KEY`
 - `AUTO_INCREMENT`
@@ -373,10 +536,13 @@ After completing this practical session, the following concepts were practised:
 9. Retrieving and analysing data using filtering, sorting, aggregate functions, grouping, and joins.
 10. Identifying constraint violations and understanding MySQL error messages.
 11. Designing databases for college, library, and hospital scenarios.
+12. Copying existing tables and removing records using `TRUNCATE TABLE` and `DELETE`.
+13. Dropping tables safely and understanding the purpose of `IF EXISTS`.
+14. Understanding how foreign key constraints affect truncating and dropping referenced tables.
 
 ## Conclusion
 
-The Day 01 MySQL practical provided hands-on experience with database creation, relational table design, integrity constraints, data manipulation, and querying. The exercises progressed from basic college database operations to individual library database design and a scenario-based CityCare Hospital database.
+The Day 01 MySQL practical provided hands-on experience with database creation, relational table design, integrity constraints, data manipulation, and querying. The exercises progressed from basic college database operations to individual library database design, a scenario-based CityCare Hospital database, and practical demonstrations of `TRUNCATE`, `DELETE`, and `DROP TABLE` operations.
 
 ---
 
