@@ -18,21 +18,21 @@ This folder contains the SQL scripts and execution evidence for the DBMS CO2 lab
 | 3 | DELETE records and foreign-key behaviour | `Activity-03-Delete.sql` | <strong>Completed</strong> |
 | 4 | INSERT using a subquery | `Activity-04-Insert-Subquery.sql` | <strong>Completed</strong> |
 | 5 | Transaction management – COMMIT | `Activity-05-Commit.sql` | <strong>Pending correction and re-test</strong> |
-| 6 | Transaction management – ROLLBACK | `Day-06-Rollback.sql` | <strong>Pending</strong> |
-| 7 | Simple SELECT | `Day-07-Simple-Select.sql` | <strong>Pending</strong> |
-| 8 | Arithmetic operators | `Day-08-Arithmetic.sql` | <strong>Pending</strong> |
-| 9 | DISTINCT | `Day-09-Distinct.sql` | <strong>Pending</strong> |
-| 10 | Comparison operators | `Day-10-Comparison.sql` | <strong>Pending</strong> |
-| 11 | BETWEEN | `Day-11-Between.sql` | <strong>Pending</strong> |
-| 12 | IN | `Day-12-In.sql` | <strong>Pending</strong> |
-| 13 | ALL and subqueries | `Day-13-All.sql` | <strong>Pending</strong> |
-| 14 | LIKE | `Day-14-Like.sql` | <strong>Pending</strong> |
-| 15 | NULL conditions | `Day-15-Null.sql` | <strong>Pending</strong> |
-| 16 | AND | `Day-16-And.sql` | <strong>Pending</strong> |
-| 17 | OR | `Day-17-Or.sql` | <strong>Pending</strong> |
-| 18 | NOT | `Day-18-Not.sql` | <strong>Pending</strong> |
-| 19 | Combined logical operators | `Day-19-Combined-Queries.sql` | <strong>Pending</strong> |
-| 20 | Placement Officer's Report | `Day-20-Placement-Challenge.sql` | <strong>Pending</strong> |
+| 6 | Transaction management – ROLLBACK | `Activity-06-Rollback.sql` | <strong>Pending</strong> |
+| 7 | Simple SELECT | `Activity-07-Simple-Select.sql` | <strong>Pending</strong> |
+| 8 | Arithmetic operators | `Activity-08-Arithmetic.sql` | <strong>Pending</strong> |
+| 9 | DISTINCT | `Activity-09-Distinct.sql` | <strong>Pending</strong> |
+| 10 | Comparison operators | `Activity-10-Comparison.sql` | <strong>Pending</strong> |
+| 11 | BETWEEN | `Activity-11-Between.sql` | <strong>Pending</strong> |
+| 12 | IN | `Activity-12-In.sql` | <strong>Pending</strong> |
+| 13 | ALL and subqueries | `Activity-13-All.sql` | <strong>Pending</strong> |
+| 14 | LIKE | `Activity-14-Like.sql` | <strong>Pending</strong> |
+| 15 | NULL conditions | `Activity-15-Null.sql` | <strong>Pending</strong> |
+| 16 | AND | `Activity-16-And.sql` | <strong>Pending</strong> |
+| 17 | OR | `Activity-17-Or.sql` | <strong>Pending</strong> |
+| 18 | NOT | `Activity-18-Not.sql` | <strong>Pending</strong> |
+| 19 | Combined logical operators | `Activity-19-Combined-Queries.sql` | <strong>Pending</strong> |
+| 20 | Placement Officer's Report | `Activity-20-Placement-Challenge.sql` | <strong>Pending</strong> |
 
 **Current progress:** Activities 1–4 have corresponding SQL scripts and execution screenshots. Activity 5 has a screenshot, but its SQL file contains a table-name typo that must be corrected and re-tested. Activities 6–20 are listed in the activity plan but their scripts and execution screenshots are not present in this repository archive yet.
 
@@ -48,7 +48,7 @@ This folder contains the SQL scripts and execution evidence for the DBMS CO2 lab
 | `Activity-05-Commit.sql` | Demonstrates saving a fee update using `COMMIT`; correction pending. |
 | `../Screenshots/DBMS-CO2-SQL-Lab_SS/` | Screenshots of SQL execution results for Activities 1–5. |
 
-> **Filename note:** The first five scripts in the supplied repository use the names `Activity-01-...sql` through `Activity-05-...sql`. The activity plan below lists the planned `Day-...sql` names for Activities 6–20. Those future files have not yet been added. The README intentionally records the actual filenames rather than renaming or pretending that missing files exist.
+
 
 ## Before running the scripts
 
@@ -242,21 +242,21 @@ The following activities are part of the planned CO2 lab sequence but their SQL 
 
 | Activity | Planned script filename | Work to complete |
 |---:|---|---|
-| 6 | `Day-06-Rollback.sql` | Demonstrate `ROLLBACK` and verify that uncommitted changes are undone. |
-| 7 | `Day-07-Simple-Select.sql` | Practise basic `SELECT` statements. |
-| 8 | `Day-08-Arithmetic.sql` | Use arithmetic operators in queries. |
-| 9 | `Day-09-Distinct.sql` | Retrieve unique values using `DISTINCT`. |
-| 10 | `Day-10-Comparison.sql` | Apply comparison operators. |
-| 11 | `Day-11-Between.sql` | Filter values using `BETWEEN`. |
-| 12 | `Day-12-In.sql` | Filter values using `IN`. |
-| 13 | `Day-13-All.sql` | Use `ALL` with subqueries. |
-| 14 | `Day-14-Like.sql` | Perform pattern matching using `LIKE`. |
-| 15 | `Day-15-Null.sql` | Test `NULL` values using `IS NULL` and `IS NOT NULL`. |
-| 16 | `Day-16-And.sql` | Combine conditions using `AND`. |
-| 17 | `Day-17-Or.sql` | Combine conditions using `OR`. |
-| 18 | `Day-18-Not.sql` | Negate conditions using `NOT`. |
-| 19 | `Day-19-Combined-Queries.sql` | Combine logical operators in queries. |
-| 20 | `Day-20-Placement-Challenge.sql` | Prepare the Placement Officer's Report using the required SQL queries. |
+| 6 | `Activity-06-Rollback.sql` | Demonstrate `ROLLBACK` and verify that uncommitted changes are undone. |
+| 7 | `Activity-07-Simple-Select.sql` | Practise basic `SELECT` statements. |
+| 8 | `Activity-08-Arithmetic.sql` | Use arithmetic operators in queries. |
+| 9 | `Activity-09-Distinct.sql` | Retrieve unique values using `DISTINCT`. |
+| 10 | `Activity-10-Comparison.sql` | Apply comparison operators. |
+| 11 | `Activity-11-Between.sql` | Filter values using `BETWEEN`. |
+| 12 | `Activity-12-In.sql` | Filter values using `IN`. |
+| 13 | `Activity-13-All.sql` | Use `ALL` with subqueries. |
+| 14 | `Activity-14-Like.sql` | Perform pattern matching using `LIKE`. |
+| 15 | `Activity-15-Null.sql` | Test `NULL` values using `IS NULL` and `IS NOT NULL`. |
+| 16 | `Activity-16-And.sql` | Combine conditions using `AND`. |
+| 17 | `Activity-17-Or.sql` | Combine conditions using `OR`. |
+| 18 | `Activity-18-Not.sql` | Negate conditions using `NOT`. |
+| 19 | `Activity-19-Combined-Queries.sql` | Combine logical operators in queries. |
+| 20 | `Activity-20-Placement-Challenge.sql` | Prepare the Placement Officer's Report using the required SQL queries. |
 
 For each pending activity, add one SQL file containing the activity title, objective, commented SQL statements, and verification queries where appropriate. Add execution screenshots after running and checking the queries, then update the status in this README.
 
