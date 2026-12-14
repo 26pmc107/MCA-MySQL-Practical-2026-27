@@ -15,7 +15,7 @@ USE college_db;
 -- Objective: Display the existing fee of a selected training programme.
 
 SELECT ProgramID, ProgramName, Fee
-FROM TrainingProgramsv
+FROM TrainingPrograms
 WHERE ProgramID = 202;
 
 -- Start a transaction before modifying the programme fee.
