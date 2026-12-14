@@ -17,7 +17,7 @@ This folder contains the SQL scripts and execution evidence for the DBMS CO2 lab
 | 2 | UPDATE records | `Activity-02-Update.sql` | <strong>Completed</strong> |
 | 3 | DELETE records and foreign-key behaviour | `Activity-03-Delete.sql` | <strong>Completed</strong> |
 | 4 | INSERT using a subquery | `Activity-04-Insert-Subquery.sql` | <strong>Completed</strong> |
-| 5 | Transaction management – COMMIT | `Activity-05-Commit.sql` | <strong>Pending correction and re-test</strong> |
+| 5 | Transaction management – COMMIT | `Activity-05-Commit.sql` | <strong>Completed</strong> |
 | 6 | Transaction management – ROLLBACK | `Activity-06-Rollback.sql` | <strong>Pending</strong> |
 | 7 | Simple SELECT | `Activity-07-Simple-Select.sql` | <strong>Pending</strong> |
 | 8 | Arithmetic operators | `Activity-08-Arithmetic.sql` | <strong>Pending</strong> |
