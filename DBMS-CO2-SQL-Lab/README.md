@@ -9,32 +9,32 @@ This folder contains the SQL scripts and execution evidence for the DBMS CO2 lab
 
 ## Progress overview
 
-<sub>Progress is based on the SQL files and screenshot evidence present in this repository archive. A screenshot alone does not override an issue found in the corresponding SQL script.</sub>
+All 20 activity SQL scripts are present in this folder. Execution screenshots are currently available for Activities 1–5 only; Activities 6–20 still need their execution evidence added after testing. A script being present does not by itself confirm that it has been executed successfully.
 
-| Activity | Topic | Script available in repository | Status |
+| Activity | Topic | SQL script | Repository evidence |
 |---:|---|---|---|
-| 1 | INSERT records | `Activity-01-Insert.sql` | <strong>Completed</strong> |
-| 2 | UPDATE records | `Activity-02-Update.sql` | <strong>Completed</strong> |
-| 3 | DELETE records and foreign-key behaviour | `Activity-03-Delete.sql` | <strong>Completed</strong> |
-| 4 | INSERT using a subquery | `Activity-04-Insert-Subquery.sql` | <strong>Completed</strong> |
-| 5 | Transaction management – COMMIT | `Activity-05-Commit.sql` | <strong>Completed</strong> |
-| 6 | Transaction management – ROLLBACK | `Activity-06-Rollback.sql` | <strong>Pending</strong> |
-| 7 | Simple SELECT | `Activity-07-Simple-Select.sql` | <strong>Pending</strong> |
-| 8 | Arithmetic operators | `Activity-08-Arithmetic.sql` | <strong>Pending</strong> |
-| 9 | DISTINCT | `Activity-09-Distinct.sql` | <strong>Pending</strong> |
-| 10 | Comparison operators | `Activity-10-Comparison.sql` | <strong>Pending</strong> |
-| 11 | BETWEEN | `Activity-11-Between.sql` | <strong>Pending</strong> |
-| 12 | IN | `Activity-12-In.sql` | <strong>Pending</strong> |
-| 13 | ALL and subqueries | `Activity-13-All.sql` | <strong>Pending</strong> |
-| 14 | LIKE | `Activity-14-Like.sql` | <strong>Pending</strong> |
-| 15 | NULL conditions | `Activity-15-Null.sql` | <strong>Pending</strong> |
-| 16 | AND | `Activity-16-And.sql` | <strong>Pending</strong> |
-| 17 | OR | `Activity-17-Or.sql` | <strong>Pending</strong> |
-| 18 | NOT | `Activity-18-Not.sql` | <strong>Pending</strong> |
-| 19 | Combined logical operators | `Activity-19-Combined-Queries.sql` | <strong>Pending</strong> |
-| 20 | Placement Officer's Report | `Activity-20-Placement-Challenge.sql` | <strong>Pending</strong> |
+| 1 | INSERT records | `Activity-01-Insert.sql` | Script + screenshots |
+| 2 | UPDATE records | `Activity-02-Update.sql` | Script + screenshots |
+| 3 | DELETE records and foreign-key behaviour | `Activity-03-Delete.sql` | Script + screenshots |
+| 4 | INSERT using a subquery | `Activity-04-Insert-Subquery.sql` | Script + screenshots |
+| 5 | Transaction management – COMMIT | `Activity-05-Commit.sql` | Script + screenshot |
+| 6 | Transaction management – ROLLBACK | `Activity-06-Rollback.sql` | Script available |
+| 7 | Simple SELECT | `Activity-07-Simple-Select.sql` | Script available |
+| 8 | Arithmetic operators | `Activity-08-Arithmetic.sql` | Script available |
+| 9 | DISTINCT | `Activity-09-Distinct.sql` | Script available |
+| 10 | Comparison operators | `Activity-10-Comparison.sql` | Script available |
+| 11 | BETWEEN | `Activity-11-Between.sql` | Script available |
+| 12 | IN | `Activity-12-In.sql` | Script available |
+| 13 | ALL and subqueries | `Activity-13-All.sql` | Script available |
+| 14 | LIKE | `Activity-14-Like.sql` | Script available |
+| 15 | NULL conditions | `Activity-15-Null.sql` | Script available |
+| 16 | AND | `Activity-16-And.sql` | Script available |
+| 17 | OR | `Activity-17-Or.sql` | Script available |
+| 18 | NOT | `Activity-18-Not.sql` | Script available |
+| 19 | Combined logical operators | `Activity-19-Combined-Queries.sql` | Script available |
+| 20 | Placement Officer's Report | `Activity-20-Placement-Challenge.sql` | Script available |
 
-**Current progress:** Activities 1–4 have corresponding SQL scripts and execution screenshots. Activity 5 has a screenshot, but its SQL file contains a table-name typo that must be corrected and re-tested. Activities 6–20 are listed in the activity plan but their scripts and execution screenshots are not present in this repository archive yet.
+**Progress summary:** 20/20 SQL scripts are present. Screenshots are available for Activities 1–5 (16 images in the CO2 evidence folder). No execution screenshots for Activities 6–20 are included in the supplied archive.
 
 ## Repository contents
 
@@ -45,7 +45,7 @@ This folder contains the SQL scripts and execution evidence for the DBMS CO2 lab
 | `Activity-02-Update.sql` | Updates student, programme, and registration records. |
 | `Activity-03-Delete.sql` | Deletes selected registrations and tests referential integrity. |
 | `Activity-04-Insert-Subquery.sql` | Inserts scholarship-eligible students using `INSERT ... SELECT`. |
-| `Activity-05-Commit.sql` | Demonstrates saving a fee update using `COMMIT`; correction pending. |
+| `Activity-05-Commit.sql` | Demonstrates saving a fee update using `COMMIT`; the table-name reference is corrected in the current script. |
 | `../Screenshots/DBMS-CO2-SQL-Lab_SS/` | Screenshots of SQL execution results for Activities 1–5. |
 
 
@@ -220,7 +220,7 @@ The lab uses these four tables:
 ### Activity 5 – Transaction management: COMMIT
 
 **File:** `Activity-05-Commit.sql`  
-**Status:** <strong>Pending correction and re-test</strong>
+**Status:** <strong>Script present; screenshot available</strong>
 
 **Objective:** Start a transaction, increase the fee of a selected training programme by 500, verify the change, commit it, and verify that the committed value remains.
 
@@ -234,31 +234,31 @@ The lab uses these four tables:
 
 </div>
 
-**Pending fix:** In the current `Activity-05-Commit.sql` file, the first verification query refers to `TrainingProgramsv` instead of `TrainingPrograms`. Correct the table name, run the complete script again, and confirm that the transaction commits successfully. The screenshot is retained as existing evidence, but the activity remains pending until the corrected script is re-tested.
+**Verification note:** The current SQL script uses the correct `TrainingPrograms` table name throughout. The repository contains a COMMIT screenshot. Re-run the corrected script in your own MySQL environment if you need to independently reproduce the result.
 
-## Activities still pending
+## Activities 6–20: SQL scripts available
 
-The following activities are part of the planned CO2 lab sequence but their SQL files and execution screenshots are not present in the supplied repository archive.
+The SQL files for Activities 6–20 are included in the repository. They cover transaction rollback, data retrieval, arithmetic expressions, filtering operators, logical conditions, and the consolidated Placement Officer's Report. Their execution screenshots are not present in the supplied archive yet.
 
-| Activity | Planned script filename | Work to complete |
+| Activity | Script | Topic / focus |
 |---:|---|---|
-| 6 | `Activity-06-Rollback.sql` | Demonstrate `ROLLBACK` and verify that uncommitted changes are undone. |
-| 7 | `Activity-07-Simple-Select.sql` | Practise basic `SELECT` statements. |
-| 8 | `Activity-08-Arithmetic.sql` | Use arithmetic operators in queries. |
-| 9 | `Activity-09-Distinct.sql` | Retrieve unique values using `DISTINCT`. |
-| 10 | `Activity-10-Comparison.sql` | Apply comparison operators. |
-| 11 | `Activity-11-Between.sql` | Filter values using `BETWEEN`. |
-| 12 | `Activity-12-In.sql` | Filter values using `IN`. |
-| 13 | `Activity-13-All.sql` | Use `ALL` with subqueries. |
-| 14 | `Activity-14-Like.sql` | Perform pattern matching using `LIKE`. |
-| 15 | `Activity-15-Null.sql` | Test `NULL` values using `IS NULL` and `IS NOT NULL`. |
-| 16 | `Activity-16-And.sql` | Combine conditions using `AND`. |
-| 17 | `Activity-17-Or.sql` | Combine conditions using `OR`. |
-| 18 | `Activity-18-Not.sql` | Negate conditions using `NOT`. |
-| 19 | `Activity-19-Combined-Queries.sql` | Combine logical operators in queries. |
-| 20 | `Activity-20-Placement-Challenge.sql` | Prepare the Placement Officer's Report using the required SQL queries. |
+| 6 | `Activity-06-Rollback.sql` | Demonstrates `ROLLBACK` and then `COMMIT`. |
+| 7 | `Activity-07-Simple-Select.sql` | Basic `SELECT` statements. |
+| 8 | `Activity-08-Arithmetic.sql` | Arithmetic expressions in queries. |
+| 9 | `Activity-09-Distinct.sql` | Unique values using `DISTINCT`. |
+| 10 | `Activity-10-Comparison.sql` | Comparison operators. |
+| 11 | `Activity-11-Between.sql` | Range filtering using `BETWEEN`. |
+| 12 | `Activity-12-In.sql` | Set membership using `IN`. |
+| 13 | `Activity-13-All.sql` | `ALL` with subqueries. |
+| 14 | `Activity-14-Like.sql` | Pattern matching using `LIKE`. |
+| 15 | `Activity-15-Null.sql` | `IS NULL` and `IS NOT NULL`. |
+| 16 | `Activity-16-And.sql` | Combining conditions with `AND`. |
+| 17 | `Activity-17-Or.sql` | Combining conditions with `OR`. |
+| 18 | `Activity-18-Not.sql` | Negating conditions with `NOT`. |
+| 19 | `Activity-19-Combined-Queries.sql` | Combining logical operators and parentheses. |
+| 20 | `Activity-20-Placement-Challenge.sql` | Consolidated Placement Officer's Report. |
 
-For each pending activity, add one SQL file containing the activity title, objective, commented SQL statements, and verification queries where appropriate. Add execution screenshots after running and checking the queries, then update the status in this README.
+After executing each script, add its screenshot(s) to `../Screenshots/DBMS-CO2-SQL-Lab_SS/` and update the evidence summary above.
 
 ## Important notes
 
@@ -285,4 +285,4 @@ After completing the lab, the student should be able to:
 
 ## Conclusion
 
-The completed work currently demonstrates record insertion, data updates, record deletion, referential integrity, insertion through subqueries, and the available COMMIT execution evidence. The COMMIT script needs a small table-name correction and a fresh test. Activities 6–20 remain pending and should be added with their SQL scripts and aligned execution screenshots as they are completed.
+The repository contains all 20 planned CO2 SQL activity scripts. The available screenshots document Activities 1–5, including the COMMIT exercise. Activities 6–20 have scripts in place and need execution screenshots added to complete the evidence set.
